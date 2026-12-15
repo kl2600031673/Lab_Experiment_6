@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Food Delivery System</title>
+</head>
+<body>
+  <h1>Online Food Delivery System</h1>
+
+  <button id="loadBtn">Load Restaurants</button>
+
+  <section id="restaurantSection">
+    <h2>Restaurant Details</h2>
+    <div id="restaurantList"></div>
+    <p id="errorMessage"></p>
+  </section>
+
+  <script>
+    const loadBtn = document.getElementById("loadBtn");
+    const restaurantList = document.getElementById("restaurantList");
+    const errorMessage = document.getElementById("errorMessage");
+
+    // Fetch restaurant data from the JSON file
+    async function fetchRestaurants() {
+      try {
+        errorMessage.textContent = "";
+
+        const response = await fetch("restaurants.json");
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+
+        const restaurants = await response.json();
+        displayRestaurants(restaurants);
+      } catch (error) {
+        restaurantList.innerHTML = "";
+        errorMessage.textContent =
+          "Failed to load restaurant details. " + error.message;
+        console.error("Error fetching data:", error);
+      }
+    }
+
+    // Display restaurant data using DOM manipulation
+    function displayRestaurants(restaurants) {
+      restaurantList.innerHTML = "";
+
+      restaurants.forEach((restaurant) => {
+        const card = document.createElement("div");
+
+        const name = document.createElement("h3");
+        name.textContent = restaurant.name;
+
+        const category = document.createElement("p");
+        category.textContent = "Category: " + restaurant.category;
+
+        const location = document.createElement("p");
+        location.textContent = "Location: " + restaurant.location;
+
+        card.appendChild(name);
+        card.appendChild(category);
+        card.appendChild(location);
+        restaurantList.appendChild(card);
+      });
+    }
+
+    // Button click event
+    loadBtn.addEventListener("click", fetchRestaurants);
+  </script>
+</body>
+</html>
